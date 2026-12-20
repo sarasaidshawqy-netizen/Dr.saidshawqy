@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103c59">
+<meta name="description" content="منصة متابعة صحية تجريبية لعيادة د. سيد شوقي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>د. سيد شوقي | المتابعة الصحية</title>
+<style>
+:root{--navy:#103c59;--blue:#147da8;--pale:#eef5f8;--ink:#173f59;--muted:#627b89;--line:#dbe7ec;--red:#a63e38;--green:#216c4b;--amber:#8a611d}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f7f9;color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#103c59,#176b8d);color:#fff;padding:22px max(18px,calc((100% - 1050px)/2)) 26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:white;color:var(--blue);display:grid;place-items:center;font-size:25px}
+h1{font-size:22px;margin:0}header small{color:#cde5ef}.hero{margin-top:22px}.hero h2{font-size:27px;margin:0 0 4px}.hero p{margin:0;color:#d9edf5}
+main{max-width:1050px;margin:auto;padding:17px}.nav{display:flex;gap:7px;overflow:auto;padding-bottom:13px}.nav button{white-space:nowrap;border:0;border-radius:12px;padding:10px 14px;background:#e2edf2;color:var(--ink);font-weight:bold;cursor:pointer}.nav button.active{background:var(--navy);color:#fff}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.tile{cursor:pointer;text-align:right}.tile:hover{border-color:#8fc1d5}.ico{font-size:25px;color:var(--blue)}h2{font-size:22px;margin:0 0 10px}h3{margin:4px 0;font-size:17px}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#e5f3f8;color:#17658a;border-radius:30px;padding:3px 10px;font-size:12px}
+label{display:block;font-weight:bold;margin:9px 0 4px}input,select{width:100%;padding:11px;border:1px solid #cbdce4;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer;margin-top:12px}button.secondary{background:#e6f0f4;color:var(--ink);border:0;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.result{background:#e9f4f8;border-radius:12px;padding:13px;margin-top:12px}.danger{background:#fff0ed;border:1px solid #f1c9c1;color:#853a32;border-radius:12px;padding:13px}.good{background:#eaf5ef;border:1px solid #cce5d6;color:#205c40;border-radius:12px;padding:13px}.caution{background:#fff6e6;border:1px solid #f0dfb8;color:#76541b;border-radius:12px;padding:13px}.contact{font-size:20px;font-weight:bold;direction:ltr;display:inline-block}a{color:inherit}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}.footer{text-align:center;color:#82939d;font-size:12px;padding:22px 0}.small{font-size:12px;color:var(--muted)}.metric{font-size:26px;font-weight:bold;color:#126f99}
+@media(min-width:750px){.hero h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✚</div><div><h1>د. سيد شوقي</h1><small>منصة المتابعة والتوعية الصحية</small></div></div>
+ <div class="hero"><h2>تابع مؤشراتك الصحية بوعي</h2><p>أدخل قراءاتك المقاسة بأجهزة مناسبة، وافهم معناها المبدئي.</p><button class="secondary" id="installApp" style="margin-top:12px;display:none">تثبيت التطبيق على الجهاز</button></div>
+</header>
+<main>
+ <nav class="nav">
+  <button class="active" data-tab="home">الرئيسية</button>
+  <button data-tab="bp">ضغط الدم</button>
+  <button data-tab="glucose">السكر</button>
+  <button data-tab="heart">القلب والنبض</button>
+  <button data-tab="more">قياسات أخرى</button>
+  <button data-tab="growth">النمو والوزن</button>
+  <button data-tab="thyroid">الغدة الدرقية</button>
+  <button data-tab="labs">التحاليل</button>
+  <button data-tab="clot">الجلطات</button>
+  <button data-tab="resources">روابط طبية</button><button data-tab="doctor">الطبيب والعيادة</button>
+ </nav>
+ <section id="home" class="panel active">
+  <h2>مرحبًا بك</h2><p class="muted">أدوات متابعة تجريبية للأطفال والمراهقين والبالغين وكبار السن. التقييم الطبي يختلف حسب العمر والحالة.</p>
+  <div class="grid">
+   <article class="card tile" data-go="bp"><div class="ico">♥</div><h3>تقييم قراءة الضغط</h3><p class="muted">أدخل الضغط الانقباضي والانبساطي.</p></article>
+   <article class="card tile" data-go="glucose"><div class="ico">◉</div><h3>متابعة السكر</h3><p class="muted">قراءة صائم أو HbA1c.</p></article>
+   <article class="card tile" data-go="heart"><div class="ico">⌁</div><h3>النبض</h3><p class="muted">تسجيل معدل ضربات القلب.</p></article>
+   <article class="card tile" data-go="more"><div class="ico">◈</div><h3>قياسات أخرى</h3><p class="muted">الأكسجين والحرارة والتنفس والوزن والطول.</p></article>
+   <article class="card tile" data-go="growth"><div class="ico">↗</div><h3>النمو والوزن</h3><p class="muted">متابعة الطول والوزن ومعدل النمو حسب العمر.</p></article>
+   <article class="card tile" data-go="thyroid"><div class="ico">◉</div><h3>الغدة الدرقية</h3><p class="muted">تسجيل TSH وFree T4 وFree T3 والأعراض.</p></article>
+   <article class="card tile" data-go="labs"><div class="ico">＋</div><h3>نتائج التحاليل</h3><p class="muted">تسجيل نتائج المختبر ومتابعتها.</p></article>
+   <article class="card tile" data-go="clot"><div class="ico">⚕</div><h3>الجلطات وعلامات الخطر</h3><p class="muted">معلومات تحذيرية، لا تحسب نسبة جلطة.</p></article>
+  </div>
+  <div class="card"><h3>التخصصات الطبية</h3><p>الأمراض الباطنة · الغدد الصماء · أمراض السكر</p><span class="pill">الطبيب الرئيسي: د. سيد شوقي</span></div>
+  <div class="danger"><b>مهم جدًا:</b> تصنيفات الضغط والسكر المعروضة في هذه النسخة أولية ومخصصة للبالغين فقط حيث ذُكر ذلك؛ لا تستخدمها لتقييم الأطفال أو المراهقين. الموقع لا يقيس الضغط أو السكر بنفسه. يلزم جهاز ضغط مناسب أو جهاز قياس سكر/تحليل معملي. لا تستخدم نتائج الموقع لتغيير دواء أو جرعة.</div>
+ </section>
+ <section id="bp" class="panel">
+  <h2>متابعة ضغط الدم</h2>
+  <div class="card">
+   <p class="muted">هذا التفسير المبدئي مخصص للبالغين فقط. للأطفال والمراهقين لا تستخدم التصنيفات الظاهرة هنا؛ يلزم تقييم ضغط الدم حسب العمر والطول والجنس لدى الطبيب.</p>
+   <label for="sys">الضغط الانقباضي (الرقم الأعلى)</label><input id="sys" type="number" min="50" max="260" placeholder="مثال: 118">
+   <label for="dia">الضغط الانبساطي (الرقم الأسفل)</label><input id="dia" type="number" min="30" max="160" placeholder="مثال: 76">
+   <label for="pulseBP">النبض (اختياري)</label><input id="pulseBP" type="number" min="25" max="240" placeholder="نبضة/دقيقة">
+   <button class="primary" id="checkBP">تفسير القراءة</button><div id="bpOut" aria-live="polite"></div>
+  </div>
+  <div class="card"><h3>كيف تحصل على قراءة أدق؟</h3><ul><li>اجلس بهدوء 5 دقائق قبل القياس.</li><li>اجعل ظهرك مسنودًا وقدميك على الأرض وذراعك بمستوى القلب.</li><li>استخدم كُفّة مناسبة لمقاس الذراع، ولا تتحدث أثناء القياس.</li><li>كرر القياس وسجّل القراءات؛ التشخيص يعتمد على قراءات متكررة وتقييم طبي.</li></ul></div>
+  <p class="small">تصنيف البالغين مبني على إرشادات AHA/ACC لعام 2025؛ لا ينطبق على الحمل أو الأطفال، ولا يشخّص ارتفاع الضغط من قراءة واحدة.</p>
+ </section>
+ <section id="glucose" class="panel">
+  <h2>متابعة سكر الدم</h2>
+  <div class="caution">التصنيفات الرقمية في هذا القسم ليست أداة تشخيص للأطفال. تفسير سكر الأطفال والمراهقين يعتمد على السياق الطبي ونوع الاختبار والعمر، ويجب أن يتم بواسطة الطبيب.</div>
+  <div class="card">
+   <label for="glucoseType">نوع الفحص</label><select id="glucoseType"><option value="fast">سكر صائم (بعد صيام 8 ساعات على الأقل)</option><option value="a1c">HbA1c تحليل تراكمي (%)</option><option value="random">سكر عشوائي / قراءة منزلية</option></select>
+   <label for="glucoseValue">النتيجة</label><input id="glucoseValue" type="number" step="0.1" min="0" placeholder="أدخل نتيجة التحليل">
+   <button class="primary" id="checkGlucose">عرض التفسير المبدئي</button><div id="glucoseOut" aria-live="polite"></div>
+  </div>
+  <div class="caution"><b>تنبيه:</b> حدود التشخيص أدناه تخص اختبارات معملية للبالغين غير الحوامل. جهاز القياس المنزلي لا يؤكد تشخيص السكري. عادةً يلزم تأكيد النتيجة باختبار آخر وتقييم الطبيب. لمن لديه تشخيص سكري بالفعل، الأهداف تختلف حسب الخطة العلاجية.</div>
+  <div class="card"><h3>معلومات مفيدة</h3><p>HbA1c يعكس متوسط مستوى السكر خلال نحو 2–3 أشهر. لا توقف أو تغيّر علاج السكر اعتمادًا على نتيجة هذه الصفحة.</p></div>
+ </section>
+ <section id="heart" class="panel">
+  <h2>متابعة القلب والنبض</h2>
+  <div class="card">
+   <p class="muted">أدخل النبض الذي قسته أثناء الراحة، بعد الجلوس بهدوء.</p>
+   <label for="pulse">معدل النبض (نبضة/دقيقة)</label><input id="pulse" type="number" min="20" max="250" placeholder="مثال: 78">
+   <button class="primary" id="checkPulse">تفسير مبدئي</button><div id="pulseOut" aria-live="polite"></div>
+  </div>
+  <div class="card"><h3>معلومة</h3><p>قد يتغير النبض بسبب العمر والنشاط والحمّى والأدوية والتوتر والحالة الصحية. الرقم وحده لا يكفي لتشخيص اضطراب بنبض القلب.</p></div>
+ </section>
+
+ <section id="more" class="panel">
+  <h2>قياسات صحية أخرى</h2>
+  <p class="muted">أدخل القياسات بعد أخذها بالأداة المناسبة. الموقع لا يقيسها بنفسه ولا يشخّص المرض من رقم منفرد.</p>
+  <div class="card">
+   <h3>الأكسجين والحرارة والتنفس</h3>
+   <label for="spo2">نسبة تشبع الأكسجين SpO₂ (%)</label><input id="spo2" type="number" min="50" max="100" step="1" placeholder="مثال: 98 — من جهاز قياس الأكسجين">
+   <label for="temp">درجة الحرارة (°C)</label><input id="temp" type="number" min="30" max="45" step="0.1" placeholder="مثال: 37.0 — من ترمومتر">
+   <label for="resp">معدل التنفس (مرة/دقيقة)</label><input id="resp" type="number" min="1" max="80" placeholder="يُحسب عدد مرات التنفس لمدة دقيقة">
+   <button class="primary" id="saveVitals">تسجيل القياسات</button>
+   <div id="vitalsOut" aria-live="polite"></div>
+  </div>
+  <div class="card">
+   <h3>الوزن والطول ومحيط الخصر</h3>
+   <label for="weight">الوزن (كجم)</label><input id="weight" type="number" min="1" max="500" step="0.1" placeholder="مثال: 70">
+   <label for="height">الطول (سم)</label><input id="height" type="number" min="30" max="250" step="0.1" placeholder="مثال: 170">
+   <label for="waist">محيط الخصر (سم) — اختياري</label><input id="waist" type="number" min="20" max="250" step="0.1" placeholder="اختياري">
+   <button class="primary" id="calcBMI">حساب BMI وتسجيل القياسات</button>
+   <div id="bmiOut" aria-live="polite"></div>
+   <p class="small">يعرض التطبيق قيمة BMI الحسابية فقط. تفسيرها للأطفال والمراهقين يختلف عن البالغين ويحتاج مخططات عمرية وجنسية، لذلك لا يصنّفها هذا النموذج.</p>
+  </div>
+  <div class="card">
+   <h3>قياسات من أجهزة متخصصة</h3>
+   <p>يمكن للطبيب إضافة متابعة لقياس ذروة تدفق الزفير Peak Expiratory Flow (PEF) من جهاز Peak Flow Meter، أو بيانات النشاط والخطوات من ساعة ذكية. لا تُستخدم هذه القراءات للتشخيص دون تقييم طبي.</p>
+  </div>
+  <div class="card">
+   <h3>سجل القياسات خلال الجلسة</h3>
+   <div id="vitalsLog" class="muted">لم تتم إضافة قياسات بعد.</div>
+  </div>
+ </section>
+
+ <section id="labs" class="panel">
+  <h2>تسجيل نتائج التحاليل</h2>
+  <p class="muted">هذه نتائج تُنقل من تقرير معمل، وليست قياسات يستطيع الموقع إجراءها.</p>
+  <div class="card">
+   <label for="labType">نوع التحليل</label>
+   <select id="labType">
+    <option value="HbA1c">HbA1c — السكر التراكمي (%)</option>
+    <option value="Lipid profile">Lipid profile — دهون الدم (mg/dL)</option>
+    <option value="Creatinine">Creatinine — الكرياتينين (mg/dL)</option>
+    <option value="eGFR">eGFR — معدل الترشيح الكبيبي (mL/min/1.73m²)</option>
+    <option value="Uric acid">Uric Acid — حمض اليوريك (mg/dL)</option>
+    <option value="TSH">TSH — هرمون الغدة الدرقية (حسب وحدة المعمل)</option>
+    <option value="CBC">CBC — صورة الدم (تُراجع عناصر التقرير مع الطبيب)</option>
+    <option value="Urine albumin">Urine albumin / ACR — زلال البول (حسب وحدة المعمل)</option>
+   </select>
+   <label for="labValue">النتيجة كما وردت في التقرير</label><input id="labValue" type="text" maxlength="80" placeholder="اكتب النتيجة والوحدة إن أمكن">
+   <label for="labDate">تاريخ التحليل</label><input id="labDate" type="date">
+   <button class="primary" id="saveLab">إضافة نتيجة التحليل</button>
+   <div id="labOut" aria-live="polite"></div>
+  </div>
+  <div class="card">
+   <h3>سجل التحاليل خلال الجلسة</h3>
+   <div id="labLog" class="muted">لم تتم إضافة نتائج بعد.</div>
+  </div>
+  <div class="caution">القيم المرجعية تختلف حسب العمر والجنس والحمل وطريقة المعمل والحالة الصحية. لا يفسّر هذا القسم النتائج ولا يقترح علاجًا؛ اعرض التقرير على الطبيب.</div>
+ </section>
+
+
+ <section id="growth" class="panel">
+  <h2>متابعة النمو والطول والوزن</h2>
+  <div class="card">
+   <h3>بيانات المريض الأساسية</h3>
+   <label for="patientName">اسم أو كود المريض (اختياري)</label><input id="patientName" maxlength="80" placeholder="يفضل استخدام كود بدل الاسم في النموذج التجريبي">
+   <label for="birthDate">تاريخ الميلاد</label><input id="birthDate" type="date">
+   <label for="sexGrowth">الجنس المستخدم في مخططات النمو</label>
+   <select id="sexGrowth"><option value="">اختر</option><option value="female">أنثى</option><option value="male">ذكر</option></select>
+   <p class="small">العمر يُحسب من تاريخ الميلاد. الجنس مطلوب عند استخدام مخططات النمو المرجعية للأطفال والمراهقين.</p>
+  </div>
+  <div class="card">
+   <h3>إضافة قياس جديد</h3>
+   <label for="growthDate">تاريخ القياس</label><input id="growthDate" type="date">
+   <label for="growthHeight">الطول (سم)</label><input id="growthHeight" type="number" min="30" max="250" step="0.1">
+   <label for="growthWeight">الوزن (كجم)</label><input id="growthWeight" type="number" min="1" max="500" step="0.1">
+   <label for="growthWaist">محيط الخصر (سم) — اختياري</label><input id="growthWaist" type="number" min="20" max="250" step="0.1">
+   <button class="primary" id="saveGrowth">حفظ القياس على هذا الجهاز</button>
+   <div id="growthResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+   <h3>ملخص المتابعة</h3>
+   <div id="growthSummary" class="muted">أضف قياسين على الأقل لمتابعة التغير.</div>
+   <div id="growthLog"></div>
+  </div>
+  <div class="caution">
+   <b>مهم:</b> للأطفال والمراهقين يُفسّر BMI باستخدام النسبة المئوية أو Z-score حسب العمر والجنس، وليس حدود البالغين. منحنيات النمو المرجعية المعتمدة وربطها آليًا لم تُفعّل بعد في هذه النسخة؛ لذلك لا تعرض هذه النسخة percentile أو تشخّص قصر القامة أو السمنة. للبالغين يظهر BMI الحسابي فقط، ويُفسّره الطبيب مع بقية العوامل.
+  </div>
+  <p class="small">مرجع إدراج مخططات النمو عند التطوير الطبي: معايير منظمة الصحة العالمية WHO للأطفال دون 5 سنوات، ومراجع WHO 5–19 سنة، مع تحديد المرجع المناسب محليًا ومراجعته من الطبيب.</p>
+ </section>
+
+ <section id="thyroid" class="panel">
+  <h2>متابعة الغدة الدرقية</h2>
+  <div class="card">
+   <h3>تسجيل نتائج التحاليل</h3>
+   <label for="thyroidType">نوع التحليل</label>
+   <select id="thyroidType">
+    <option value="TSH">TSH</option><option value="Free T4">Free T4</option><option value="Free T3">Free T3</option><option value="Anti-TPO">Anti-TPO</option><option value="Anti-Tg">Anti-Tg</option>
+   </select>
+   <label for="thyroidValue">النتيجة</label><input id="thyroidValue" maxlength="60" placeholder="اكتب القيمة كما في تقرير المعمل">
+   <label for="thyroidUnit">الوحدة (كما في التقرير)</label><input id="thyroidUnit" maxlength="30" placeholder="مثال: mIU/L أو pmol/L">
+   <label for="thyroidDate">تاريخ التحليل</label><input id="thyroidDate" type="date">
+   <button class="primary" id="saveThyroid">إضافة النتيجة</button>
+   <div id="thyroidResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+   <h3>متابعة الأعراض (للتوثيق فقط)</h3>
+   <label><input type="checkbox" class="thyroidSymptom" value="إرهاق"> إرهاق</label>
+   <label><input type="checkbox" class="thyroidSymptom" value="تغير الوزن"> تغير الوزن</label>
+   <label><input type="checkbox" class="thyroidSymptom" value="الشعور بالبرد أو الحر"> الشعور بالبرد أو الحر</label>
+   <label><input type="checkbox" class="thyroidSymptom" value="خفقان"> خفقان</label>
+   <label><input type="checkbox" class="thyroidSymptom" value="تغيرات النوم"> تغيرات النوم</label>
+   <label for="thyroidNotes">ملاحظات إضافية</label><input id="thyroidNotes" maxlength="250" placeholder="ملاحظات يراجعها الطبيب">
+   <button class="primary" id="saveThyroidSymptoms">حفظ الملاحظات</button>
+   <div id="thyroidSymptomsOut"></div>
+  </div>
+  <div class="card"><h3>سجل الغدة الدرقية</h3><div id="thyroidLog" class="muted">لا توجد نتائج مسجلة بعد.</div></div>
+  <div class="caution">لا توجد حدود طبيعية واحدة تناسب جميع الأعمار والحالات. تفسير TSH وFree T4 وFree T3 يعتمد على العمر والحمل والأدوية والمختبر والحالة السريرية. لا تغيّر علاج الغدة أو جرعته من خلال هذا التطبيق.</div>
+ </section>
+
+ <section id="clot" class="panel">
+  <h2>الجلطات: التوعية وعلامات الخطر</h2>
+  <div class="danger"><h3>لا توجد «نسبة جلطات» يمكن للموقع قياسها من أسئلة عامة.</h3><p>تقدير خطر الجلطات يحتاج معرفة نوع الجلطة والسياق الطبي والتاريخ المرضي والفحص، وأحيانًا تحاليل أو تصوير. لذلك لن نعطي نسبة رقمية مضللة.</p></div>
+  <div class="card"><h3>علامات محتملة لجلطة دماغية</h3><ul><li>ضعف أو تنميل مفاجئ في الوجه أو الذراع أو الساق، خاصة في جهة واحدة.</li><li>صعوبة مفاجئة في الكلام أو الفهم.</li><li>اضطراب مفاجئ في الرؤية أو التوازن.</li><li>صداع شديد مفاجئ غير معتاد.</li></ul><b>عند ظهور أي علامة مفاجئة: اتصل بالإسعاف 123 فورًا، حتى لو اختفت الأعراض.</b></div>
+  <div class="card"><h3>علامات تستدعي تقييمًا عاجلًا</h3><p>تورم أو ألم جديد في ساق واحدة يحتاج تقييمًا طبيًا عاجلًا. وإذا صاحبه ضيق نفس مفاجئ أو ألم بالصدر أو إغماء فاتصل بالإسعاف فورًا.</p></div>
+  <div class="card"><h3>عوامل تؤثر في الخطر</h3><p>منها العمر، التدخين، ضغط الدم، السكري، بعض اضطرابات القلب، تاريخ الجلطات، العمليات أو قلة الحركة لفترات طويلة، وبعض الحالات الطبية والأدوية. وجود عامل واحد لا يعني حدوث جلطة.</p></div>
+ </section>
+
+ <section id="resources" class="panel">
+  <h2>أدوات ومراجع طبية موثوقة</h2>
+  <p class="muted">روابط خارجية لمراجع تعليمية وأدوات طبية معروفة. بعض حاسبات الخطورة مخصصة للأطباء أو لفئات عمرية محددة، ولا ينبغي استخدامها للتشخيص الذاتي.</p>
+  <div class="card">
+   <h3>♥ ضغط الدم</h3>
+   <p>تصنيف قراءات ضغط الدم وإرشادات القياس من جمعية القلب الأمريكية.</p>
+   <a class="primary" style="display:inline-block;text-decoration:none" href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" target="_blank" rel="noopener">فتح مرجع ضغط الدم</a>
+  </div>
+  <div class="card">
+   <h3>◉ سكر الدم والسكري</h3>
+   <p>معلومات موثوقة عن اختبارات السكري وما تعنيه النتائج من مراكز مكافحة الأمراض والوقاية منها (CDC).</p>
+   <a class="primary" style="display:inline-block;text-decoration:none" href="https://www.cdc.gov/diabetes/basics/getting-tested.html" target="_blank" rel="noopener">فتح مرجع اختبارات السكري</a>
+  </div>
+  <div class="card">
+   <h3>⚖ مؤشر كتلة الجسم</h3>
+   <p>حاسبة ومعلومات مؤشر كتلة الجسم من NHS. تفسير المؤشر يختلف للأطفال والمراهقين عن البالغين.</p>
+   <a class="primary" style="display:inline-block;text-decoration:none" href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/" target="_blank" rel="noopener">فتح حاسبة BMI</a>
+  </div>
+  <div class="card">
+   <h3>＋ مخاطر الجلطات والقلب</h3>
+   <p>تقدير خطر أمراض القلب والأوعية على المدى البعيد، وليس تشخيص جلطة حالية. أداة PREVENT مخصصة للبالغين 30–79 سنة دون مرض قلبي وعائي معروف، ويُفترض أن يراجع الطبيب نتائجها. كما أنها مبنية على بيانات أمريكية، فلا تُعامل كتقدير محلي مؤكد للسكان في مصر.</p>
+   <a class="primary" style="display:inline-block;text-decoration:none" href="https://professional.heart.org/en/guidelines-and-statements/prevent-calculator" target="_blank" rel="noopener">فتح حاسبة AHA PREVENT (للاستخدام الطبي)</a>
+  </div>
+  <div class="warning"><b>إذا ظهرت علامات جلطة أو أزمة قلبية:</b> لا تستخدم أي حاسبة ولا تنتظر نتيجة رابط. اطلب الإسعاف فورًا (123 في مصر).</div>
+  <div class="note">الروابط تفتح مواقع الجهات الأصلية خارج المنصة. لم يتم نسخ الحاسبات أو تشغيلها داخل الموقع؛ الأزرار تفتح المواقع الأصلية. عرض الحاسبات داخل الصفحة نفسها قد يتطلب إذنًا من مالك الموقع، كما أن بعض الأدوات لا تسمح بالتضمين داخل إطار خارجي.</div>
+ </section>
+ <section id="doctor" class="panel">
+  <h2>الطبيب والعيادة</h2>
+  <div class="card"><span class="pill">الطبيب الرئيسي</span><h3 style="font-size:22px;margin-top:10px">د. سيد شوقي</h3><p>باطنة · غدد صماء · أمراض السكر</p><hr style="border:0;border-top:1px solid #e3edf1">
+   <h3>رقم التواصل</h3><a class="contact" href="tel:01003920295">01003920295</a><p><a class="primary" style="display:inline-block;text-decoration:none" href="tel:01003920295">اتصل بالعيادة</a></p>
+   <h3>عنوان العيادة</h3><p>كفر الشيخ، بلطيم، بجانب مدرسة التجارة، أعلى هايبر خير بلدنا.</p>
+  </div>
+ </section>
+ <div class="footer">© د. سيد شوقي — نموذج تجريبي للتوعية الصحية<br>النسخة التجريبية تحفظ بعض البيانات محليًا على الجهاز فقط، ولا ترسلها للطبيب أو إلى خادم. لا تستخدم بيانات مرضى حقيقية قبل بناء نظام آمن معتمد.<br><a href="./privacy.html">سياسة الخصوصية</a></div>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>showTab(el.dataset.go)));
+function box(cls,title,msg){return `<div class="${cls}"><b>${title}</b><br>${msg}</div>`}
+document.getElementById('checkBP').addEventListener('click',()=>{
+ const s=Number(document.getElementById('sys').value),d=Number(document.getElementById('dia').value),out=document.getElementById('bpOut');
+ if(!s||!d||s<50||s>260||d<30||d>160||s<=d){out.innerHTML=box('result','راجع البيانات','أدخل رقمين صحيحين للضغط الانقباضي والانبساطي.');return;}
+ let msg='',cls='result';
+ if(s>180||d>120){cls='danger';msg='قراءة شديدة الارتفاع. أعد القياس بعد دقيقة. إذا بقيت مرتفعة فاتصل بمقدم الرعاية فورًا. إذا وُجد ألم صدر أو ضيق نفس أو ضعف أو تغير رؤية أو صعوبة كلام فاتصل بالإسعاف 123 فورًا.';}
+ else if(s>=140||d>=90){cls='caution';msg='تقع القراءة ضمن فئة ارتفاع ضغط الدم – المرحلة الثانية وفق تصنيف البالغين. لا يشخّص ذلك الحالة من قراءة واحدة؛ كرر القياس وراجع الطبيب.';}
+ else if(s>=130||d>=80){cls='caution';msg='تقع القراءة ضمن فئة ارتفاع ضغط الدم – المرحلة الأولى وفق تصنيف البالغين. يلزم تأكيدها بقراءات متكررة ومراجعة الطبيب.';}
+ else if(s>=120&&d<80){cls='caution';msg='ضغط مرتفع عن الطبيعي (Elevated) وفق تصنيف البالغين. تابع القياسات وناقشها مع الطبيب.';}
+ else{msg='تقع القراءة ضمن فئة الطبيعي وفق تصنيف البالغين. استمر في المتابعة الدورية.';}
+ out.innerHTML=box(cls,'النتيجة المبدئية: '+s+'/'+d+' mmHg',msg+'<br><small>لا تغيّر الدواء أو الجرعة بناءً على هذا التفسير.</small>');
+});
+document.getElementById('checkGlucose').addEventListener('click',()=>{
+ const type=document.getElementById('glucoseType').value,v=Number(document.getElementById('glucoseValue').value),out=document.getElementById('glucoseOut');
+ if(!Number.isFinite(v)||v<=0){out.innerHTML=box('result','راجع البيانات','أدخل نتيجة صحيحة.');return;}
+ let msg='',cls='result';
+ if(type==='fast'){
+  if(v<100)msg='أقل من 100 mg/dL: ضمن النطاق الطبيعي للاختبار الصائم.';
+  else if(v<126){msg='100–125 mg/dL: يقع ضمن نطاق ما قبل السكري في الاختبار المعملي الصائم. ناقش النتيجة مع الطبيب.';cls='caution';}
+  else{msg='126 mg/dL أو أكثر: يقع ضمن نطاق تشخيص السكري في الاختبار المعملي الصائم، ويحتاج عادةً إلى تأكيد طبي باختبار آخر.';cls='caution';}
+  if(v>400){msg+=' إذا كانت القراءة مصحوبة بتوعك شديد أو قيء أو تشوش أو صعوبة تنفس، اطلب الطوارئ.';cls='danger';}
+  out.innerHTML=box(cls,'التفسير المبدئي: '+v+' mg/dL',msg);
+ }else if(type==='a1c'){
+  if(v<3||v>20){out.innerHTML=box('result','راجع البيانات','تحقق من قيمة HbA1c المدخلة.');return;}
+  if(v<5.7)msg='أقل من 5.7%: ضمن النطاق الطبيعي.';
+  else if(v<6.5){msg='5.7% إلى 6.4%: ضمن نطاق ما قبل السكري. ناقش النتيجة مع الطبيب.';cls='caution';}
+  else{msg='6.5% أو أكثر: ضمن نطاق تشخيص السكري، ويحتاج عادةً إلى تأكيد طبي.';cls='caution';}
+  out.innerHTML=box(cls,'التفسير المبدئي: '+v+'%',msg+' HbA1c قد يتأثر ببعض حالات الدم والحمل وأمراض معينة.');
+ }else{
+  out.innerHTML=box('caution','قراءة عشوائية / منزلية: '+v+' mg/dL','لا يمكن استخدام قراءة منزلية عشوائية وحدها لتشخيص السكري. فسّرها حسب توقيت الوجبة والأعراض وخطة علاجك مع الطبيب. إذا كانت لديك أعراض شديدة أو تدهور واضح فاطلب الرعاية العاجلة.');
+ }
+});
+document.getElementById('checkPulse').addEventListener('click',()=>{
+ const v=Number(document.getElementById('pulse').value),out=document.getElementById('pulseOut');
+ if(!v||v<20||v>250){out.innerHTML=box('result','راجع البيانات','أدخل معدل نبض صحيحًا.');return;}
+ let msg=v<60?'أقل من 60 نبضة/دقيقة. قد يكون طبيعيًا لدى بعض الأشخاص، لكنه يحتاج تفسيرًا حسب الأعراض والحالة.':v<=100?'يقع ضمن النطاق الشائع لنبض الراحة لدى كثير من البالغين.':'أعلى من 100 نبضة/دقيقة أثناء الراحة. قد تتعدد أسبابه ويحتاج تقييمًا إذا استمر أو صاحبه أعراض.';
+ out.innerHTML=box('result','النبض: '+v+' نبضة/دقيقة',msg+' الرقم وحده لا يشخّص مرضًا.');
+});
+
+const vitalEntries=[];
+const labEntries=[];
+function addLog(target, entries, emptyText){
+ const el=document.getElementById(target);
+ if(!entries.length){el.textContent=emptyText;return;}
+ el.innerHTML='<ul>'+entries.map(x=>'<li>'+x.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</li>').join('')+'</ul>';
+}
+document.getElementById('saveVitals').addEventListener('click',()=>{
+ const fields=[
+  ['الأكسجين SpO₂', 'spo2', '%'],
+  ['الحرارة', 'temp', '°C'],
+  ['معدل التنفس', 'resp', 'مرة/دقيقة']
+ ];
+ const vals=[];
+ for(const [name,id,unit] of fields){
+  const raw=document.getElementById(id).value.trim();
+  if(raw!==''){
+   const n=Number(raw);
+   if(!Number.isFinite(n)){document.getElementById('vitalsOut').innerHTML=box('result','راجع البيانات','تأكد من إدخال أرقام صحيحة.');return;}
+   vals.push(name+': '+n+' '+unit);
+  }
+ }
+ if(!vals.length){document.getElementById('vitalsOut').innerHTML=box('result','لا توجد بيانات','أدخل قياسًا واحدًا على الأقل.');return;}
+ vitalEntries.push(new Date().toLocaleString('ar-EG')+' — '+vals.join('، '));
+ addLog('vitalsLog',vitalEntries,'لم تتم إضافة قياسات بعد.');
+ document.getElementById('vitalsOut').innerHTML=box('good','تمت إضافة القياس إلى السجل المؤقت','ستظل البيانات ظاهرة خلال الجلسة الحالية فقط.');
+});
+document.getElementById('calcBMI').addEventListener('click',()=>{
+ const w=Number(document.getElementById('weight').value),h=Number(document.getElementById('height').value),waist=document.getElementById('waist').value.trim();
+ if(!w||!h||w<=0||h<=0){document.getElementById('bmiOut').innerHTML=box('result','راجع البيانات','أدخل وزنًا وطولًا صحيحين.');return;}
+ const bmi=w/Math.pow(h/100,2);
+ const msg='BMI = '+bmi.toFixed(1)+' kg/m²'+(waist? '، محيط الخصر: '+Number(waist)+' سم':'');
+ vitalEntries.push(new Date().toLocaleString('ar-EG')+' — الوزن: '+w+' كجم، الطول: '+h+' سم'+(waist?'، الخصر: '+waist+' سم':'')+'، '+msg);
+ addLog('vitalsLog',vitalEntries,'لم تتم إضافة قياسات بعد.');
+ document.getElementById('bmiOut').innerHTML=box('result','النتيجة الحسابية',msg+'<br>لا يقدّم هذا النموذج تصنيفًا أو حكمًا صحيًا على النتيجة.');
+});
+document.getElementById('saveLab').addEventListener('click',()=>{
+ const type=document.getElementById('labType').value;
+ const value=document.getElementById('labValue').value.trim();
+ const date=document.getElementById('labDate').value;
+ if(!value){document.getElementById('labOut').innerHTML=box('result','أدخل النتيجة','اكتب القيمة كما تظهر في تقرير المعمل.');return;}
+ labEntries.push((date||'تاريخ غير محدد')+' — '+type+': '+value);
+ addLog('labLog',labEntries,'لم تتم إضافة نتائج بعد.');
+ document.getElementById('labOut').innerHTML=box('good','تمت إضافة النتيجة','أُضيفت إلى السجل المؤقت دون تفسير طبي.');
+});
+
+
+// النمو والغدة: تخزين محلي تجريبي على الجهاز الحالي فقط
+const safeRead=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+const safeWrite=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}};
+let growthRows=safeRead('ds_growth_rows_v1');
+let thyroidRows=safeRead('ds_thyroid_rows_v1');
+let thyroidNotesRows=safeRead('ds_thyroid_notes_v1');
+function ageAt(dateStr,birthStr){
+ if(!dateStr||!birthStr)return null;
+ const d=new Date(dateStr+'T12:00:00'),b=new Date(birthStr+'T12:00:00');
+ if(isNaN(d)||isNaN(b)||d<b)return null;
+ let years=d.getFullYear()-b.getFullYear(),months=d.getMonth()-b.getMonth();
+ if(d.getDate()<b.getDate())months--;
+ if(months<0){years--;months+=12}
+ return {years,months,totalMonths:years*12+months};
+}
+function renderGrowth(){
+ const log=document.getElementById('growthLog'),summary=document.getElementById('growthSummary');
+ if(!growthRows.length){log.innerHTML='';summary.textContent='أضف قياسين على الأقل لمتابعة التغير.';return;}
+ log.innerHTML='<ul>'+growthRows.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>`<li>${r.date}: الطول ${r.height} سم، الوزن ${r.weight} كجم${r.waist?'، الخصر '+r.waist+' سم':''}</li>`).join('')+'</ul>';
+ const sorted=growthRows.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ if(sorted.length>=2){
+  const a=sorted[sorted.length-2],b=sorted[sorted.length-1];
+  const days=(new Date(b.date+'T12:00:00')-new Date(a.date+'T12:00:00'))/86400000;
+  if(days>0){
+   const delta=b.height-a.height,velocity=delta/(days/365.25);
+   const bmi=b.weight/Math.pow(b.height/100,2);
+   let ageText='';
+   const age=ageAt(b.date,document.getElementById('birthDate').value);
+   if(age)ageText=`العمر وقت القياس الأخير: ${age.years} سنة و${age.months} شهر. `;
+   summary.innerHTML=`${ageText}التغير في الطول بين آخر قياسين: ${delta.toFixed(1)} سم خلال ${Math.round(days)} يومًا. معدل الطول الحسابي السنوي: ${velocity.toFixed(1)} سم/سنة. BMI الحسابي: ${bmi.toFixed(1)} kg/m². <br><span class="small">المعدل السنوي تقدير حسابي بين قياسين فقط وليس حكمًا على النمو الطبيعي، خاصة إذا كانت الفترة قصيرة.</span>`;
+  } else summary.textContent='اجعل تاريخ القياس الثاني بعد الأول لحساب معدل التغير.';
+ } else summary.textContent='تم تسجيل قياس واحد. أضف قياسًا آخر بتاريخ لاحق لحساب معدل التغير.';
+}
+renderGrowth();
+document.getElementById('growthDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('thyroidDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('saveGrowth').addEventListener('click',()=>{
+ const date=document.getElementById('growthDate').value;
+ const height=Number(document.getElementById('growthHeight').value),weight=Number(document.getElementById('growthWeight').value),waist=document.getElementById('growthWaist').value;
+ const birth=document.getElementById('birthDate').value;
+ if(!date||!height||!weight||height<30||height>250||weight<1||weight>500){document.getElementById('growthResult').innerHTML=box('result','راجع البيانات','أدخل تاريخًا وطولًا ووزنًا صحيحين.');return;}
+ if(birth&&date<birth){document.getElementById('growthResult').innerHTML=box('result','راجع التاريخ','تاريخ القياس لا يمكن أن يسبق تاريخ الميلاد.');return;}
+ growthRows.push({date,height,weight,waist:waist?Number(waist):null});
+ if(!safeWrite('ds_growth_rows_v1',growthRows)){growthRows.pop();document.getElementById('growthResult').innerHTML=box('danger','تعذر الحفظ','قد تكون مساحة التخزين غير متاحة على هذا الجهاز.');return;}
+ renderGrowth();
+ const age=ageAt(date,birth);
+ document.getElementById('growthResult').innerHTML=box('good','تم حفظ القياس على هذا الجهاز',age?`العمر وقت القياس: ${age.years} سنة و${age.months} شهر.`:'أضف تاريخ الميلاد لحساب العمر وقت القياس.');
+});
+function renderThyroid(){
+ const el=document.getElementById('thyroidLog');
+ const all=[...thyroidRows.map(x=>`${x.date} — ${x.type}: ${x.value} ${x.unit}`),...thyroidNotesRows.map(x=>`${x.date} — أعراض/ملاحظات: ${x.text}`)];
+ el.innerHTML=all.length?'<ul>'+all.map(x=>'<li>'+x.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</li>').join('')+'</ul>':'لا توجد نتائج مسجلة بعد.';
+}
+renderThyroid();
+document.getElementById('saveThyroid').addEventListener('click',()=>{
+ const type=document.getElementById('thyroidType').value,value=document.getElementById('thyroidValue').value.trim(),unit=document.getElementById('thyroidUnit').value.trim(),date=document.getElementById('thyroidDate').value;
+ if(!value||!date){document.getElementById('thyroidResult').innerHTML=box('result','أكمل البيانات','أدخل النتيجة وتاريخ التحليل.');return;}
+ thyroidRows.push({type,value,unit,date});
+ if(!safeWrite('ds_thyroid_rows_v1',thyroidRows)){thyroidRows.pop();document.getElementById('thyroidResult').innerHTML=box('danger','تعذر الحفظ','لم يتم حفظ البيانات على الجهاز.');return;}
+ renderThyroid();document.getElementById('thyroidResult').innerHTML=box('good','تمت إضافة النتيجة','تم حفظها محليًا دون تفسير أو تشخيص.');
+});
+document.getElementById('saveThyroidSymptoms').addEventListener('click',()=>{
+ const chosen=[...document.querySelectorAll('.thyroidSymptom:checked')].map(x=>x.value);
+ const notes=document.getElementById('thyroidNotes').value.trim();
+ const text=[...chosen,notes].filter(Boolean).join('، ');
+ if(!text){document.getElementById('thyroidSymptomsOut').innerHTML=box('result','لا توجد ملاحظات','اختر عرضًا أو أضف ملاحظة.');return;}
+ thyroidNotesRows.push({date:new Date().toISOString().slice(0,10),text});
+ if(!safeWrite('ds_thyroid_notes_v1',thyroidNotesRows)){thyroidNotesRows.pop();document.getElementById('thyroidSymptomsOut').innerHTML=box('danger','تعذر الحفظ','لم يتم حفظ الملاحظات.');return;}
+ renderThyroid();document.getElementById('thyroidSymptomsOut').innerHTML=box('good','تم حفظ الملاحظات','أُضيفت للسجل المحلي لمراجعتها مع الطبيب.');
+});
+// PWA install prompt
+let installPrompt=null;
+const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',(event)=>{event.preventDefault();installPrompt=event;installButton.style.display='inline-block';});
+installButton.addEventListener('click',async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none';
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+</script>
+</body></html>
